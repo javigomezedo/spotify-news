@@ -1,0 +1,33 @@
+[project]
+name = "spotify-news"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "sqlalchemy>=2.0",
+    "psycopg[binary]>=3.1",
+    "pydantic>=2.5",
+    "pydantic-settings>=2.2",
+    "pyyaml>=6.0",
+    "apscheduler>=3.10",
+    "backoff>=2.2",
+    "httpx>=0.27",
+    "typer[all]>=0.12",
+    "python-dotenv>=1.0",
+    "debugpy>=1.8.20",
+]
+
+[project.scripts]
+spotify-news = "spotify_news.cli:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
